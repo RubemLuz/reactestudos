@@ -1,17 +1,14 @@
 import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
+import { createRoot } from 'react-dom/client';
 import App from './App';
-import reportWebVitals from './reportWebVitals';
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+// Codigo antigo:
+// import ReactDOM from 'react-dom';
+// ReactDOM.render(<App />, document.getElementById('root'));
+// Essa API fazia a montagem usando a raiz legada. No React 18 ela foi
+// descontinuada; no React 19 foi removida, por isso render nao e uma funcao.
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
+// Codigo atual: createRoot cria explicitamente a raiz React no elemento #root.
+// Depois, root.render monta o App nessa raiz, como substituto da API antiga.
+const root = createRoot(document.getElementById('root'));
+root.render(<App />);
